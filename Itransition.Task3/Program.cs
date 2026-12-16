@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
+using System.Numerics;
 using System.Reflection.Metadata.Ecma335;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,17 +32,17 @@ app.MapGet("app/dias_ubnigazhyp1_gmail_com", (
 {
     ulong num1, num2;
     ulong a, b;
-    if (UInt64.TryParse(x, out num1) && UInt64.TryParse(x, out num2))
+    if (UInt64.TryParse(x, out num1) && UInt64.TryParse(y, out num2) && num1 != 0 && num2 != 0)
     {
         a = num1 > num2? num1 : num2;
         b = num1 > num2? num2 : num1;
     }
     else
     {
-        return "Nan";
+        return "NaN";
     }
 
-        ulong z = a - (ulong)(a / b) * b;
+    ulong z = a - (ulong)(a / b) * b;
 
     while (z != 0)
     {
@@ -51,7 +52,7 @@ app.MapGet("app/dias_ubnigazhyp1_gmail_com", (
         z = a - (ulong)(a / b) * b;
     }
 
-    return (UInt64.Parse(x) * UInt64.Parse(y) / b).ToString();
+    return (((BigInteger)num1 * (BigInteger)num2) / b).ToString();
 });
 
 app.Run();
