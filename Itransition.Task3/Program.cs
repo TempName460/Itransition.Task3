@@ -23,7 +23,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapGet("/", () => "API is running");
 
-app.MapGet("dias_ubnigazhyp_gmail_com", (
+app.MapGet("app/dias_ubnigazhyp1_gmail_com", (
     [FromQuery] uint x,
     [FromQuery] uint y) =>
 {
