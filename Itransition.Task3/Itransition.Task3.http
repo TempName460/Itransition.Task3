@@ -1,0 +1,6 @@
+@Itransition.Task3_HostAddress = http://localhost:5116
+
+GET {{Itransition.Task3_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
